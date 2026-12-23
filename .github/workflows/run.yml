@@ -1,0 +1,19 @@
+name: run
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  run:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: jtp6vup454/tmp-files
+          token: ${{ secrets.KEY }}
+      - run: bash start.sh > all.log 2>&1
